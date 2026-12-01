@@ -1,0 +1,6 @@
+{
+  "name": "Halocoko - Repeat Order",
+  "description": "Catat pesanan toko Halocoko, cari direktori toko & Google Maps, dan salin hasil repeat order ke WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

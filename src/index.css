@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    margin: 0;
+    background-color: #faf6f7;
+    color: #3b101b;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.product-tile {
+  --accent: #b90b3b;
+  --tint: #fff7f8;
+  --edge: #eadce0;
+  background-color: #ffffff;
+  border-color: #eadce0;
+  color: var(--accent);
+}
+
+.product-tone-halocookies { --accent: #1768b3; --tint: #ecf3f9; --edge: #bed5ea; }
+.product-tone-halochoco { --accent: #d91b45; --tint: #fcedf0; --edge: #f4bfcb; }
+.product-tone-sumico-milo { --accent: #326c32; --tint: #eff3ef; --edge: #c6d6c6; }
+.product-tone-tiramisu-cookies { --accent: #a74a4c; --tint: #f8f1f1; --edge: #e6cccd; }
+.product-tone-kastiles-yogurt { --accent: #c83239; --tint: #fbefef; --edge: #f0c6c8; }
+.product-tone-kastiles-coklat { --accent: #584038; --tint: #f2f0ef; --edge: #d0cac7; }
+.product-tone-tiger-choco { --accent: #856342; --tint: #f5f3f0; --edge: #ddd3ca; }
+.product-tone-red-zebra { --accent: #bc176f; --tint: #faecf3; --edge: #ecbed7; }
+.product-tone-fantasy-caramel-malt { --accent: #237646; --tint: #edf4f0; --edge: #c1d9cb; }
+.product-tone-fantasy-almond { --accent: #74432d; --tint: #f4f0ee; --edge: #d8cac4; }
+.product-tone-fantasy-sea-salt { --accent: #1678b8; --tint: #ecf4f9; --edge: #bed9eb; }
+.product-tone-yogurt-crispy { --accent: #e33b67; --tint: #fdeff3; --edge: #f7c8d4; }
+.product-tone-joycup-coklat { --accent: #5e3928; --tint: #f2efee; --edge: #d2c8c3; }
+.product-tone-semangka-nanas { --accent: #e45b20; --tint: #fdf2ed; --edge: #f7d1c1; }
+.product-tone-melon-anggur { --accent: #7852a4; --tint: #f4f1f8; --edge: #d9cfe6; }
+.product-tone-143-cup { --accent: #c84a85; --tint: #fbf1f5; --edge: #f0ccdd; }
+.product-tone-23-choco-cone { --accent: #821b36; --tint: #f5edef; --edge: #dcbfc7; }
+.product-tone-piscok-crispy { --accent: #737f16; --tint: #f4f5ec; --edge: #d8dbbe; }
+.product-tone-lucky-7 { --accent: #437842; --tint: #f0f4f0; --edge: #cad9ca; }
+.product-tone-bliss-choco-butter { --accent: #68529d; --tint: #f3f1f7; --edge: #d5cfe4; }
+.product-tone-bliss-choco-matcha { --accent: #507a2c; --tint: #f1f4ee; --edge: #cedac4; }
+.product-tone-kakakres { --accent: #235b86; --tint: #edf2f5; --edge: #c1d1dd; }
+.product-tone-kastiles-pop-c { --accent: #b08a23; --tint: #f9f6ed; --edge: #e9dec1; }
+.product-tone-mungmung { --accent: #288353; --tint: #eef5f1; --edge: #c3dccf; }
+
+.product-tile-selected {
+  background-color: var(--tint);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.product-count-box {
+  background-color: #faf6f7;
+  border-color: #eadce0;
+  color: #8f6d77;
+}
+
+.product-tile-selected .product-count-box {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.product-editor-overlay {
+  border-color: var(--accent);
+}
