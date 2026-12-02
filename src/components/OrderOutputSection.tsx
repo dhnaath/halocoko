@@ -14,14 +14,11 @@ interface OrderOutputSectionProps {
   products: ProductItem[];
   quantities: QuantityMap;
   totalDus: number;
-  includeAllVariants: boolean;
   outputText: string;
   copyStatus: string;
   confirmResetOpen: boolean;
   textareaRef?: RefObject<HTMLTextAreaElement | null>;
-  inBottomSheet?: boolean;
   onSetQuantity: (productId: string, value: number) => void;
-  onToggleIncludeAll: (checked: boolean) => void;
   onCopy: () => void;
   onRequestReset: () => void;
   onConfirmReset: () => void;
@@ -32,14 +29,11 @@ export function OrderOutputSection({
   products,
   quantities,
   totalDus,
-  includeAllVariants,
   outputText,
   copyStatus,
   confirmResetOpen,
   textareaRef,
-  inBottomSheet = false,
   onSetQuantity,
-  onToggleIncludeAll,
   onCopy,
   onRequestReset,
   onConfirmReset,
@@ -61,12 +55,11 @@ export function OrderOutputSection({
     [outputText],
   );
 
-  const cardClass = inBottomSheet
-    ? 'space-y-4'
-    : 'rounded-2xl border border-[#f1dbe2] bg-white p-4 sm:p-5 shadow-xs';
+  const cardClass =
+    'rounded-2xl border border-[#f1dbe2] bg-white p-3.5 sm:p-5 shadow-xs';
 
   return (
-    <div className={inBottomSheet ? 'space-y-4' : 'space-y-3'}>
+    <div className="space-y-3.5">
       <div className={cardClass}>
         <div className="flex items-center justify-between gap-3 rounded-xl bg-[#551322] text-white px-4 py-3">
           <span className="text-[15px] font-bold">Total pesanan</span>
@@ -124,30 +117,16 @@ export function OrderOutputSection({
       </div>
 
       <div id="hasil-teks" className={cardClass}>
-        {!inBottomSheet && (
-          <h2 className="text-[17px] font-bold text-[#7c1230] mb-2.5">
-            3. Hasil teks
-          </h2>
-        )}
-
-        <label className="min-h-[44px] flex items-center gap-2.5 text-sm text-[#3b101b] cursor-pointer select-none mb-2">
-          <input
-            type="checkbox"
-            checked={includeAllVariants}
-            onChange={(e) => onToggleIncludeAll(e.target.checked)}
-            className="w-[18px] h-[18px] shrink-0 accent-[#7041b4] cursor-pointer"
-          />
-          <span>Tampilkan semua varian, termasuk yang tidak dipesan</span>
-        </label>
+        <h2 className="text-[15px] sm:text-[17px] font-bold text-[#7c1230] mb-2.5">
+          Hasil Teks WA
+        </h2>
 
         <textarea
           ref={textareaRef}
           readOnly
           value={outputText}
           aria-label="Hasil teks pesanan"
-          className={`w-full rounded-xl border border-[#e2d6f5] bg-[#faf8ff] p-3 font-mono text-[12.5px] leading-[1.6] text-[#3b101b] resize-y focus:outline-2 focus:outline-[#6da5ff] focus:outline-offset-1 ${
-            inBottomSheet ? 'min-h-[240px]' : 'min-h-[380px]'
-          }`}
+          className="w-full min-h-[220px] sm:min-h-[260px] rounded-xl border border-[#e2d6f5] bg-[#faf8ff] p-3 font-mono text-[12.5px] leading-[1.6] text-[#3b101b] resize-y focus:outline-2 focus:outline-[#6da5ff] focus:outline-offset-1"
         />
 
         <div className="grid grid-cols-3 gap-2 mt-3">
@@ -184,7 +163,7 @@ export function OrderOutputSection({
             className="w-full min-w-0 min-h-[48px] px-2 sm:px-3 rounded-xl bg-[#fff3e5] hover:bg-[#ffe8cc] active:opacity-85 text-[#9c460d] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 border border-[#ffd2a0] cursor-pointer whitespace-nowrap focus-visible:outline-3 focus-visible:outline-[#6da5ff] focus-visible:outline-offset-2"
           >
             <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span className="truncate">Pesanan baru</span>
+            <span className="truncate">Ulangi</span>
           </button>
         </div>
 

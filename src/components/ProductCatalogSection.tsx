@@ -6,7 +6,9 @@ import {clampQuantity, formatRupiah, PRICE_TIERS} from '@/src/utils/halocoko';
 interface ProductCatalogSectionProps {
   products: ProductItem[];
   quantities: QuantityMap;
+  groupByPrice: boolean;
   searchQuery: string;
+  onGroupByPriceChange: (grouped: boolean) => void;
   onSearchChange: (value: string) => void;
   onIncrementProduct: (productId: string) => void;
   onSetQuantity: (productId: string, value: number) => void;
@@ -15,7 +17,9 @@ interface ProductCatalogSectionProps {
 export function ProductCatalogSection({
   products,
   quantities,
+  groupByPrice,
   searchQuery,
+  onGroupByPriceChange,
   onSearchChange,
   onIncrementProduct,
   onSetQuantity,
@@ -23,7 +27,6 @@ export function ProductCatalogSection({
   const [failedPhotos, setFailedPhotos] = useState<Record<string, boolean>>({});
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftInput, setDraftInput] = useState<string>('');
-  const [groupByPrice, setGroupByPrice] = useState<boolean>(true);
   const [selectedPrice, setSelectedPrice] = useState<number | 'all'>('all');
 
   const availableTiers = useMemo(() => {
@@ -219,7 +222,7 @@ export function ProductCatalogSection({
         >
           <button
             type="button"
-            onClick={() => setGroupByPrice(true)}
+            onClick={() => onGroupByPriceChange(true)}
             aria-pressed={groupByPrice}
             className={`min-h-[36px] px-2.5 rounded-[10px] text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
               groupByPrice
@@ -232,7 +235,7 @@ export function ProductCatalogSection({
           </button>
           <button
             type="button"
-            onClick={() => setGroupByPrice(false)}
+            onClick={() => onGroupByPriceChange(false)}
             aria-pressed={!groupByPrice}
             className={`min-h-[36px] px-2.5 rounded-[10px] text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
               !groupByPrice
@@ -334,14 +337,14 @@ export function ProductCatalogSection({
                 )}
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
                 {items.map(renderProductCard)}
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
           {filteredProducts.map(renderProductCard)}
         </div>
       )}

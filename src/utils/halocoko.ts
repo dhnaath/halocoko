@@ -251,3 +251,123 @@ export function clearOrderDraft(salesName: string): void {
     // Ignore storage quota or private-mode restrictions
   }
 }
+
+const SETTINGS_STORAGE_KEY = 'halocoko_app_settings_v1';
+
+export interface StoredAppSettings {
+  includeAllVariants: boolean;
+  groupByPrice: boolean;
+}
+
+export function loadAppSettings(fallbackIncludeAll = true): StoredAppSettings {
+  const defaults: StoredAppSettings = {
+    includeAllVariants: fallbackIncludeAll,
+    groupByPrice: true,
+  };
+  try {
+    const raw = window.localStorage.getItem(SETTINGS_STORAGE_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw) as Partial<StoredAppSettings>;
+    return {
+      includeAllVariants:
+        typeof parsed.includeAllVariants === 'boolean'
+          ? parsed.includeAllVariants
+          : defaults.includeAllVariants,
+      groupByPrice:
+        typeof parsed.groupByPrice === 'boolean'
+          ? parsed.groupByPrice
+          : defaults.groupByPrice,
+    };
+  } catch {
+    return defaults;
+  }
+}
+
+export function saveAppSettings(settings: StoredAppSettings): void {
+  try {
+    window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+  } catch {
+    // Ignore storage quota or private-mode restrictions
+  }
+}
+
+const CUSTOM_STORES_STORAGE_KEY = 'halocoko_custom_stores_v1';
+
+export function loadSavedStores(defaultStores: StoreEntry[]): {
+  stores: StoreEntry[];
+  isCustomized: boolean;
+} {
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_STORES_STORAGE_KEY);
+    if (!raw) {
+      return {stores: defaultStores, isCustomized: false};
+    }
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return {stores: defaultStores, isCustomized: false};
+    }
+    const sanitized: StoreEntry[] = parsed
+      .filter(
+        (item): item is Partial<StoreEntry> =>
+          Boolean(item) && typeof item === 'object',
+      )
+      .map((item) => ({
+        name: typeof item.name === 'string' ? item.name.trim() : '',
+        phone: typeof item.phone === 'string' ? item.phone.trim() : '',
+        coords: typeof item.coords === 'string' ? item.coords.trim() : '',
+      }))
+      .filter((item) => item.name.length > 0);
+
+    return {stores: sanitized, isCustomized: true};
+  } catch {
+    return {stores: defaultStores, isCustomized: false};
+  }
+}
+
+export function saveCustomStores(stores: StoreEntry[]): void {
+  try {
+    window.localStorage.setItem(
+      CUSTOM_STORES_STORAGE_KEY,
+      JSON.stringify(stores),
+    );
+  } catch {
+    // Ignore storage quota or private-mode restrictions
+  }
+}
+
+export function clearCustomStores(): void {
+  try {
+    window.localStorage.removeItem(CUSTOM_STORES_STORAGE_KEY);
+  } catch {
+    // Ignore storage quota or private-mode restrictions
+  }
+}
+
+function escapeSingleQuotedTs(value: string): string {
+  return value
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'")
+    .replace(/\r?\n/g, ' ');
+}
+
+export function buildDefaultStoresFileContent(stores: StoreEntry[]): string {
+  const rows = stores.map(
+    (store) =>
+      `  {name: '${escapeSingleQuotedTs(store.name.trim())}', phone: '${escapeSingleQuotedTs(store.phone.trim())}', coords: '${escapeSingleQuotedTs(store.coords.trim())}'},`,
+  );
+
+  return [
+    "import type {StoreEntry} from '@/src/types/halocoko';",
+    '',
+    '/**',
+    ' * Daftar toko bawaan aplikasi Halocoko.',
+    ' * Anda dapat menambah, mengubah, atau menghapus baris toko langsung di file ini',
+    ' * agar otomatis menjadi data bawaan saat aplikasi dijalankan.',
+    ' */',
+    'export const DEFAULT_STORES: StoreEntry[] = [',
+    ...rows,
+    '];',
+    '',
+  ].join('\n');
+}
+

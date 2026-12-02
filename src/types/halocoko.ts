@@ -13,7 +13,6 @@ export interface ProductItem {
 
 export interface HalocokoCatalogData {
   products: ProductItem[];
-  stores: StoreEntry[];
 }
 
 export interface OrderFormState {
@@ -26,3 +25,10 @@ export interface OrderFormState {
 }
 
 export type QuantityMap = Record<string, number>;
+
+export type AppTab = 'toko' | 'katalog' | 'pengaturan';
+
+export interface AppSettings {
+  includeAllVariants: boolean;
+  groupByPrice: boolean;
+}
