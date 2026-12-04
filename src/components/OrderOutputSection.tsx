@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import {useMemo, type RefObject} from 'react';
 import type {ProductItem, QuantityMap} from '@/src/types/halocoko';
+import {formatRupiah} from '@/src/utils/halocoko';
 
 interface OrderOutputSectionProps {
   products: ProductItem[];
@@ -50,6 +51,19 @@ export function OrderOutputSection({
     [products, quantities],
   );
 
+  const {totalBoxPrice, hasMissingBoxPrice} = useMemo(() => {
+    let sum = 0;
+    let missing = false;
+    selectedItems.forEach((item) => {
+      if (typeof item.boxPrice === 'number') {
+        sum += item.boxPrice * item.qty;
+      } else {
+        missing = true;
+      }
+    });
+    return {totalBoxPrice: sum, hasMissingBoxPrice: missing};
+  }, [selectedItems]);
+
   const whatsappUrl = useMemo(
     () => `https://wa.me/?text=${encodeURIComponent(outputText)}`,
     [outputText],
@@ -61,11 +75,25 @@ export function OrderOutputSection({
   return (
     <div className="space-y-3.5">
       <div className={cardClass}>
-        <div className="flex items-center justify-between gap-3 rounded-xl bg-[#551322] text-white px-4 py-3">
-          <span className="text-[15px] font-bold">Total pesanan</span>
-          <span className="text-lg font-extrabold tabular-nums whitespace-nowrap">
-            {totalDus} Dus
-          </span>
+        <div className="rounded-xl bg-[#551322] text-white px-4 py-3 space-y-1">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-[15px] font-bold">Total pesanan</span>
+            <span className="text-lg font-extrabold tabular-nums whitespace-nowrap">
+              {totalDus} Dus
+            </span>
+          </div>
+          {totalBoxPrice > 0 && (
+            <div className="flex items-center justify-between gap-3 text-xs text-[#ffdbe6]">
+              <span>
+                {hasMissingBoxPrice
+                  ? 'Estimasi sebagian harga dus'
+                  : 'Estimasi total harga dus'}
+              </span>
+              <span className="font-bold tabular-nums whitespace-nowrap">
+                {formatRupiah(totalBoxPrice)}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="mt-3">

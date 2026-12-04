@@ -113,6 +113,23 @@ export function mapsCoordinates(value: string): string | null {
   return validateLatLng(match[1], match[2]);
 }
 
+export function parseLatLngDisplay(
+  coords: string,
+): {lat: string; lng: string} | null {
+  const trimmed = coords.trim();
+  if (!trimmed) return null;
+  const direct = trimmed.match(
+    /^([+-]?\d+(?:\.\d+)?)\s*[,;]\s*([+-]?\d+(?:\.\d+)?)$/,
+  );
+  if (direct) {
+    return {lat: direct[1], lng: direct[2]};
+  }
+  const normalized = mapsCoordinates(trimmed);
+  if (!normalized) return null;
+  const [lat = '', lng = ''] = normalized.split(',');
+  return lat && lng ? {lat, lng} : null;
+}
+
 export function buildGoogleMapsUrl(coords: string): string | null {
   const point = mapsCoordinates(coords);
   if (!point) return null;

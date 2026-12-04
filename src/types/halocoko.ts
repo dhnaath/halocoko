@@ -9,6 +9,8 @@ export interface ProductItem {
   name: string;
   image: string;
   price: number;
+  boxPrice?: number;
+  pcsPerBox?: number;
 }
 
 export interface HalocokoCatalogData {

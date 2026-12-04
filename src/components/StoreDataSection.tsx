@@ -7,7 +7,11 @@ import {
   type KeyboardEvent,
 } from 'react';
 import type {OrderFormState, StoreEntry} from '@/src/types/halocoko';
-import {buildGoogleMapsUrl, findStores} from '@/src/utils/halocoko';
+import {
+  buildGoogleMapsUrl,
+  findStores,
+  parseLatLngDisplay,
+} from '@/src/utils/halocoko';
 
 interface StoreDataSectionProps {
   stores: StoreEntry[];
@@ -178,30 +182,47 @@ export function StoreDataSection({
             </p>
             <div
               id="storeResults"
-              className="grid gap-1.5 max-h-[260px] overflow-y-auto overscroll-contain pr-0.5"
+              className="grid gap-1.5 max-h-[300px] overflow-y-auto overscroll-contain pr-0.5"
             >
               {matches.length === 0 ? (
                 <div className="p-3 text-[13px] text-[#70515a] bg-white rounded-lg border border-[#ebd2d8]">
                   Toko tidak ditemukan. Anda tetap dapat mengisi detail secara manual.
                 </div>
               ) : (
-                matches.map((item) => (
-                  <button
-                    key={`${item.name}-${item.coords}-${item.phone}`}
-                    type="button"
-                    onClick={() => chooseStore(item)}
-                    className="w-full min-h-[52px] text-left border border-[#ebd2d8] bg-white hover:bg-[#fff9fa] active:bg-[#fce5eb] px-3 py-2 rounded-lg transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#b51c44]"
-                  >
-                    <strong className="block text-sm font-semibold text-[#411b25] break-words">
-                      {item.name}
-                    </strong>
-                    <small className="block mt-0.5 text-xs text-[#70515a] tabular-nums break-words">
-                      {(item.phone || 'Nomor WhatsApp belum tersedia') +
-                        ' | ' +
-                        (item.coords || 'Koordinat belum tersedia')}
-                    </small>
-                  </button>
-                ))
+                matches.map((item, idx) => {
+                  const latLng = parseLatLngDisplay(item.coords);
+                  return (
+                    <button
+                      key={`${idx}-${item.name}-${item.coords}-${item.phone}`}
+                      type="button"
+                      onClick={() => chooseStore(item)}
+                      className="w-full min-h-[52px] text-left border border-[#ebd2d8] bg-white hover:bg-[#fff9fa] active:bg-[#fce5eb] px-3 py-2.5 rounded-lg transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#b51c44]"
+                    >
+                      <strong className="block text-sm font-semibold text-[#411b25] break-words">
+                        {item.name}
+                      </strong>
+                      <span className="mt-1 space-y-0.5 block text-xs text-[#70515a] tabular-nums break-words">
+                        <span className="block">
+                          No WhatsApp : {item.phone || 'Belum tersedia'}
+                        </span>
+                        {latLng ? (
+                          <>
+                            <span className="block">
+                              Latitude : {latLng.lat}
+                            </span>
+                            <span className="block">
+                              Longitude : {latLng.lng}
+                            </span>
+                          </>
+                        ) : (
+                          <span className="block">
+                            Koordinat : {item.coords || 'Belum tersedia'}
+                          </span>
+                        )}
+                      </span>
+                    </button>
+                  );
+                })
               )}
             </div>
           </div>

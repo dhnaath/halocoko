@@ -15,27 +15,10 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import type {StoreEntry} from '@/src/types/halocoko';
 import {
   buildDefaultStoresFileContent,
-  mapsCoordinates,
   normalizedPhone,
+  parseLatLngDisplay,
   phoneDigits,
 } from '@/src/utils/halocoko';
-
-function parseLatLngDisplay(
-  coords: string,
-): {lat: string; lng: string} | null {
-  const trimmed = coords.trim();
-  if (!trimmed) return null;
-  const direct = trimmed.match(
-    /^([+-]?\d+(?:\.\d+)?)\s*[,;]\s*([+-]?\d+(?:\.\d+)?)$/,
-  );
-  if (direct) {
-    return {lat: direct[1], lng: direct[2]};
-  }
-  const normalized = mapsCoordinates(trimmed);
-  if (!normalized) return null;
-  const [lat = '', lng = ''] = normalized.split(',');
-  return lat && lng ? {lat, lng} : null;
-}
 
 interface StoreManagerModalProps {
   isOpen: boolean;

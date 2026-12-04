@@ -94,7 +94,7 @@ export function ProductCatalogSection({
         aria-label={product.name}
         className={`product-tile product-tone-${product.id} ${
           isSelected ? 'product-tile-selected' : ''
-        } relative w-full h-[188px] sm:h-[202px] p-2.5 border rounded-2xl flex flex-col justify-between transition-shadow`}
+        } relative w-full h-[202px] sm:h-[216px] p-2.5 border rounded-2xl flex flex-col justify-between transition-shadow`}
       >
         {isSelected && (
           <button
@@ -128,9 +128,20 @@ export function ProductCatalogSection({
           type="button"
           onClick={() => onIncrementProduct(product.id)}
           aria-label={`${product.name} ${formatRupiah(product.price)}, ${count} dus. Tekan untuk menambah satu.`}
-          className="w-full h-full flex flex-col items-center justify-between gap-1.5 pt-2 text-center select-none touch-manipulation active:scale-[0.985] transition-transform cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-2 focus-visible:outline-[#6da5ff] rounded-xl"
+          className="w-full h-full flex flex-col items-center justify-between gap-1 pt-0.5 text-center select-none touch-manipulation active:scale-[0.985] transition-transform cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-2 focus-visible:outline-[#6da5ff] rounded-xl"
         >
-          <span className="w-full h-[96px] sm:h-[108px] flex items-center justify-center overflow-hidden px-1">
+          <span className="w-full flex flex-col items-center gap-0.5">
+            <span className="w-full min-h-[24px] px-8 flex items-center justify-center text-[11px] font-bold text-[#5e2a37] tabular-nums leading-none">
+              {product.pcsPerBox ? `${product.pcsPerBox} pcs` : ''}
+            </span>
+            <span className="w-full min-h-[16px] flex items-center justify-center text-[11px] font-extrabold text-[#7c1230] tabular-nums leading-none px-1">
+              {typeof product.boxPrice === 'number'
+                ? `${formatRupiah(product.boxPrice)} / dus`
+                : ''}
+            </span>
+          </span>
+
+          <span className="w-full h-[84px] sm:h-[94px] flex items-center justify-center overflow-hidden px-1">
             {showFallback ? (
               <span
                 className="text-[11px] font-semibold px-1 text-[#78656b]"
@@ -156,7 +167,7 @@ export function ProductCatalogSection({
           </span>
 
           <span className="w-full flex flex-col items-center justify-center gap-0.5 px-0.5">
-            <span className="w-full min-h-[30px] flex items-center justify-center text-xs sm:text-[13px] leading-tight font-bold text-[#3b101b] break-words">
+            <span className="w-full min-h-[28px] flex items-center justify-center text-xs sm:text-[13px] leading-tight font-bold text-[#3b101b] break-words">
               {product.name}
             </span>
             <span className="text-[11px] font-semibold text-[#70515a] tabular-nums leading-none pb-0.5">

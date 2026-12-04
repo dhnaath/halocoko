@@ -4,61 +4,81 @@
       "id": "halocookies",
       "name": "HaloCookies",
       "image": "/images/products/halocookies.png",
-      "price": 6000
+      "price": 6000,
+      "boxPrice": 191000,
+      "pcsPerBox": 40
     },
     {
       "id": "halochoco",
       "name": "HaloChoco",
       "image": "/images/products/halochoco.png",
-      "price": 6000
+      "price": 6000,
+      "boxPrice": 191000,
+      "pcsPerBox": 40
     },
     {
       "id": "sumico-milo",
       "name": "Sumico Milo",
       "image": "/images/products/sumico-milo.png",
-      "price": 2000
+      "price": 2000,
+      "boxPrice": 93000,
+      "pcsPerBox": 60
     },
     {
       "id": "tiramisu-cookies",
       "name": "Tiramisu Cookies",
       "image": "/images/products/tiramisu-cookies.png",
-      "price": 4000
+      "price": 4000,
+      "boxPrice": 125000,
+      "pcsPerBox": 40
     },
     {
       "id": "kastiles-yogurt",
       "name": "Kastiles Yogurt",
       "image": "/images/products/kastiles-yogurt.png",
-      "price": 2000
+      "price": 2000,
+      "boxPrice": 78000,
+      "pcsPerBox": 50
     },
     {
       "id": "kastiles-coklat",
       "name": "Kastiles Coklat",
       "image": "/images/products/kastiles-coklat.png",
-      "price": 2000
+      "price": 2000,
+      "boxPrice": 78000,
+      "pcsPerBox": 50
     },
     {
       "id": "tiger-choco",
       "name": "Tiger Choco",
       "image": "/images/products/tiger-choco.png",
-      "price": 3000
+      "price": 3000,
+      "boxPrice": 93000,
+      "pcsPerBox": 40
     },
     {
       "id": "red-zebra",
       "name": "Red Zebra",
       "image": "/images/products/red-zebra.png",
-      "price": 3000
+      "price": 3000,
+      "boxPrice": 95000,
+      "pcsPerBox": 40
     },
     {
       "id": "fantasy-caramel-malt",
       "name": "Fantasy Caramel Malt",
       "image": "/images/products/fantasy-caramel-malt.png",
-      "price": 5000
+      "price": 5000,
+      "boxPrice": 150000,
+      "pcsPerBox": 40
     },
     {
       "id": "fantasy-almond",
       "name": "Fantasy Almond",
       "image": "/images/products/fantasy-almond.png",
-      "price": 5000
+      "price": 5000,
+      "boxPrice": 150000,
+      "pcsPerBox": 40
     },
     {
       "id": "fantasy-sea-salt",
@@ -70,55 +90,73 @@
       "id": "yogurt-crispy",
       "name": "Yogurt Crispy",
       "image": "/images/products/yogurt-crispy.png",
-      "price": 2000
+      "price": 2000,
+      "boxPrice": 93000,
+      "pcsPerBox": 60
     },
     {
       "id": "joycup-coklat",
       "name": "JoyCup Coklat",
       "image": "/images/products/joycup-coklat.png",
-      "price": 6000
+      "price": 6000,
+      "boxPrice": 114000,
+      "pcsPerBox": 24
     },
     {
       "id": "semangka-nanas",
       "name": "Semangka Nanas",
       "image": "/images/products/semangka-nanas.png",
-      "price": 2000
+      "price": 2000,
+      "boxPrice": 78000,
+      "pcsPerBox": 50
     },
     {
       "id": "melon-anggur",
       "name": "Melon Anggur",
       "image": "/images/products/melon-anggur.png",
-      "price": 2000
+      "price": 2000,
+      "boxPrice": 78000,
+      "pcsPerBox": 50
     },
     {
       "id": "143-cup",
       "name": "143 Cup",
       "image": "/images/products/143-cup.png",
-      "price": 4000
+      "price": 4000,
+      "boxPrice": 113000,
+      "pcsPerBox": 36
     },
     {
       "id": "23-choco-cone",
       "name": "23 Choco Cone",
       "image": "/images/products/23-choco-cone.png",
-      "price": 4000
+      "price": 4000,
+      "boxPrice": 123000,
+      "pcsPerBox": 36
     },
     {
       "id": "piscok-crispy",
       "name": "Piscok Crispy",
       "image": "/images/products/piscok-crispy.png",
-      "price": 4000
+      "price": 4000,
+      "boxPrice": 126000,
+      "pcsPerBox": 40
     },
     {
       "id": "lucky-7",
       "name": "Lucky 7",
       "image": "/images/products/lucky-7.png",
-      "price": 4000
+      "price": 4000,
+      "boxPrice": 116000,
+      "pcsPerBox": 36
     },
     {
       "id": "bliss-choco-butter",
       "name": "Bliss Choco Butter",
       "image": "/images/products/bliss-choco-butter.png",
-      "price": 6000
+      "price": 6000,
+      "boxPrice": 144000,
+      "pcsPerBox": 30
     },
     {
       "id": "bliss-choco-matcha",
@@ -130,13 +168,17 @@
       "id": "kakakres",
       "name": "Kakakres",
       "image": "/images/products/kakakres.png",
-      "price": 4000
+      "price": 4000,
+      "boxPrice": 120000,
+      "pcsPerBox": 40
     },
     {
       "id": "kastiles-pop-c",
       "name": "Kastiles Pop C",
       "image": "/images/products/kastiles-pop-c.png",
-      "price": 3000
+      "price": 3000,
+      "boxPrice": 116000,
+      "pcsPerBox": 50
     },
     {
       "id": "mungmung",
