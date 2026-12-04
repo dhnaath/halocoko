@@ -195,34 +195,49 @@ export function OrderOutputSection({
           </button>
         </div>
 
-        {confirmResetOpen && (
+      {confirmResetOpen && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#2a0710]/55 backdrop-blur-[2px]"
+          role="alertdialog"
+          aria-modal="true"
+          aria-label="Konfirmasi pesanan baru"
+          onClick={(e) => {
+            e.stopPropagation();
+            onCancelReset();
+          }}
+        >
           <div
-            role="alertdialog"
-            aria-label="Konfirmasi pesanan baru"
-            className="mt-3 rounded-xl border border-[#ffd2a0] bg-[#fff8ee] p-3.5"
+            className="w-full max-w-sm rounded-2xl border border-[#ffd2a0] bg-white p-5 shadow-[0_20px_50px_rgba(42,7,16,0.35)] space-y-4"
+            onClick={(e) => e.stopPropagation()}
           >
-            <p className="text-sm font-semibold text-[#7a3508] m-0 mb-2.5">
-              Mulai pesanan baru? Data toko dan jumlah produk akan dikosongkan
-              (nama sales tetap disimpan).
-            </p>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={onConfirmReset}
-                className="min-h-[44px] px-4 rounded-lg bg-[#9c460d] hover:bg-[#7d3709] text-white text-sm font-bold cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#6da5ff]"
-              >
-                Ya, kosongkan
-              </button>
+            <div className="space-y-1.5">
+              <h3 className="text-base font-extrabold text-[#7c1230] m-0">
+                Mulai pesanan baru?
+              </h3>
+              <p className="text-sm text-[#5e2a37] m-0 leading-relaxed">
+                Data toko dan jumlah produk akan dikosongkan. Nama sales tetap
+                disimpan.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={onCancelReset}
-                className="min-h-[44px] px-4 rounded-lg bg-white hover:bg-[#fff3e5] border border-[#ffd2a0] text-[#7a3508] text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#6da5ff]"
+                className="min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#fff8fa] border border-[#e8d3dc] text-[#5e2a37] text-sm font-semibold cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#6da5ff]"
               >
                 Batal
               </button>
+              <button
+                type="button"
+                onClick={onConfirmReset}
+                className="min-h-[44px] px-4 rounded-xl bg-[#9c460d] hover:bg-[#7d3709] text-white text-sm font-bold cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#6da5ff]"
+              >
+                Ya, kosongkan
+              </button>
             </div>
           </div>
-        )}
+        </div>
+      )}
 
         {copyStatus && (
           <p
